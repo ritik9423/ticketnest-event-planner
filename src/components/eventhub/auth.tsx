@@ -57,6 +57,8 @@ function passwordStrength(value: string) {
   return { score, label: labels[score] ?? "Weak" };
 }
 
+const EVAL_ORG = { email: "org@ticketnest.local", password: "OrgPass123!" };
+
 export function AuthScreen({
   mode,
 }: {
@@ -169,14 +171,37 @@ export function AuthScreen({
     }
   }
 
-  function openDemoWorkspace() {
+  async function openDemoWorkspace() {
     setWalkthroughOpen(false);
-    if (apiMode) {
-      toast.info("Live API mode is active. Sign in or create an organization workspace.");
+    if (!apiMode) {
+      setSession("demo");
+      void navigate({ to: "/dashboard" });
       return;
     }
-    setSession("demo");
-    void navigate({ to: "/dashboard" });
+    setPending(true);
+    try {
+      const res = await authService.login(EVAL_ORG);
+      const auth = res.data as {
+        accessToken: string;
+        organization?: {
+          name: string;
+          email: string;
+          phone: string;
+          description: string;
+          logo: string;
+        };
+      };
+      setAccessToken(auth.accessToken);
+      if (auth.organization) setOrganization(auth.organization);
+      setSession("organization");
+      await refreshWorkspace();
+      toast.success("Signed into Acme Collective workspace.");
+      await navigate({ to: "/dashboard" });
+    } catch (err) {
+      toast.error(getApiError(err));
+    } finally {
+      setPending(false);
+    }
   }
 
   function handleGoogleDemo() {
@@ -613,7 +638,12 @@ export function AuthScreen({
               )}
 
               <div className="tn-clean-links">
-                <button type="button" className="text-link" onClick={openDemoWorkspace}>
+                <button
+                  type="button"
+                  className="text-link"
+                  disabled={pending}
+                  onClick={() => void openDemoWorkspace()}
+                >
                   Explore demo workspace
                 </button>
                 <span>·</span>

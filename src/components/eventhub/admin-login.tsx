@@ -20,9 +20,10 @@ import { authService } from "@/services/authService";
 import { useHub } from "./store";
 import { Brand } from "./common";
 
-// Demo-only credentials. In production the Spring Boot service checks the password
+// Demo & evaluator credentials. In API mode Spring Boot checks the password
 // and returns a JWT with role PLATFORM_ADMIN; the frontend never decides this.
 export const DEMO_ADMIN = { email: "admin@ticketnest.dev", password: "Admin@123" };
+export const EVAL_ADMIN = { email: "admin@ticketnest.local", password: "Admin@1234" };
 
 const schema = z.object({
   email: z.string().trim().email("Enter a valid email address"),
@@ -177,37 +178,40 @@ export function AdminLogin() {
             </button>
           </form>
 
-          {!apiMode && (
-            <div className="admin-demo-creds">
-              <div className="admin-demo-head">
-                <span>
-                  <KeyRound size={13} />
-                  <b>Demo credentials</b>
-                </span>
-                <button
-                  type="button"
-                  className="admin-fill-btn"
-                  onClick={() => {
-                    setError("");
-                    setValue("email", DEMO_ADMIN.email, { shouldValidate: true });
-                    setValue("password", DEMO_ADMIN.password, { shouldValidate: true });
-                  }}
-                >
-                  Fill demo credentials
-                </button>
+          {(() => {
+            const creds = apiMode ? EVAL_ADMIN : DEMO_ADMIN;
+            return (
+              <div className="admin-demo-creds">
+                <div className="admin-demo-head">
+                  <span>
+                    <KeyRound size={13} />
+                    <b>{apiMode ? "Test admin credentials" : "Demo credentials"}</b>
+                  </span>
+                  <button
+                    type="button"
+                    className="admin-fill-btn"
+                    onClick={() => {
+                      setError("");
+                      setValue("email", creds.email, { shouldValidate: true });
+                      setValue("password", creds.password, { shouldValidate: true });
+                    }}
+                  >
+                    Fill credentials
+                  </button>
+                </div>
+                <div className="admin-demo-rows">
+                  <span>
+                    <small>Email</small>
+                    <code>{creds.email}</code>
+                  </span>
+                  <span>
+                    <small>Password</small>
+                    <code>{creds.password}</code>
+                  </span>
+                </div>
               </div>
-              <div className="admin-demo-rows">
-                <span>
-                  <small>Email</small>
-                  <code>{DEMO_ADMIN.email}</code>
-                </span>
-                <span>
-                  <small>Password</small>
-                  <code>{DEMO_ADMIN.password}</code>
-                </span>
-              </div>
-            </div>
-          )}
+            );
+          })()}
 
           <div className="tn-clean-footer">
             <div className="admin-login-links">
