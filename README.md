@@ -353,7 +353,7 @@ The UI runs entirely in memory with preloaded sample events and demo workflows.
 ## 8. Submission Deliverables & Demo Walkthrough Guide
 
 ### Submission Checklist
-- [ ] **GitHub Repository**: `[Add your GitHub repo URL here]` (public, or invite reviewer GitHub handle)
+- [x] **GitHub Repository**: [https://github.com/ritik9423/ticketnest-event-planner](https://github.com/ritik9423/ticketnest-event-planner)
 - [x] **Live Backend API (AWS Elastic Beanstalk + RDS MySQL 8 + HTTPS/WSS)**: `https://ticketnest-api.duckdns.org` ([Swagger API Docs](https://ticketnest-api.duckdns.org/swagger-ui.html))
 - [ ] **Live Frontend URL (Vercel)**: `[Add Frontend URL after connecting repo to Vercel]`
 - [ ] **Demo Video (3–5 minutes, Loom / Unlisted YouTube)**: `[Add Loom / YouTube link here]`
