@@ -14,7 +14,8 @@
 > | 🎟️ **Public Visitor / Discovery** | `/discover` & `/event/<slug>` | *No login required* | *—* | Both Modes |
 >
 > - **Separated Entry Points:** Organization users sign in at `/login`; Platform Admins sign in separately at `/admin/login`.
-> - **Live Backend API (AWS Elastic Beanstalk + RDS MySQL 8):** `https://ticketnest-api.duckdns.org` ([Swagger UI](https://ticketnest-api.duckdns.org/swagger-ui.html)) — both credentials above are active and seeded with a published sample event (`techforward-summit-2027`).
+> - **Live Frontend (Vercel):** [https://ticketnest-event-planner.vercel.app](https://ticketnest-event-planner.vercel.app)
+> - **Live Backend API (AWS Elastic Beanstalk + RDS MySQL 8):** [https://ticketnest-api.duckdns.org](https://ticketnest-api.duckdns.org) ([Swagger UI](https://ticketnest-api.duckdns.org/swagger-ui.html)) — both credentials above are active and seeded with a published sample event (`techforward-summit-2027`).
 > - **Fresh Local DB Setup:** Setting `ADMIN_SEED_EMAIL=admin@ticketnest.local` and `ADMIN_SEED_PASSWORD=Admin@1234` auto-creates the Platform Admin on boot (`AdminSeedRunner`). New organizations can also sign up directly at `/signup`.
 
 > [!NOTE]
@@ -355,7 +356,7 @@ The UI runs entirely in memory with preloaded sample events and demo workflows.
 ### Submission Checklist
 - [x] **GitHub Repository**: [https://github.com/ritik9423/ticketnest-event-planner](https://github.com/ritik9423/ticketnest-event-planner)
 - [x] **Live Backend API (AWS Elastic Beanstalk + RDS MySQL 8 + HTTPS/WSS)**: `https://ticketnest-api.duckdns.org` ([Swagger API Docs](https://ticketnest-api.duckdns.org/swagger-ui.html))
-- [ ] **Live Frontend URL (Vercel)**: `[Add Frontend URL after connecting repo to Vercel]`
+- [x] **Live Frontend URL (Vercel)**: [https://ticketnest-event-planner.vercel.app](https://ticketnest-event-planner.vercel.app)
 - [ ] **Demo Video (3–5 minutes, Loom / Unlisted YouTube)**: `[Add Loom / YouTube link here]`
 
 ### 3–5 Minute Demo Video Walkthrough Script
